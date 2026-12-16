@@ -18,7 +18,7 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	var back := Button.new()
-	back.text = "رجوع 🔙"
+	back.text = "رجوع"
 	back.position = Vector2(20, 24)
 	layer.add_child(back)
 	back.pressed.connect(_go_back)
@@ -254,7 +254,7 @@ func _tab_driving() -> Control:
 
 	var note := Label.new()
 	note.text = """في المانوال: E لعلوبة أعلى و Q لعلوبة تحت.
-لو العَلوبة عالية والسرعة قليلة العربية هتمشي تقيل — بالظبط زي الحقيقي 😄"""
+لو العَلوبة عالية والسرعة قليلة العربية هتمشي تقيل — بالظبط زي الحقيقي"""
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size", 18)
 	note.add_theme_color_override("font_color", Color(0.85, 0.92, 1))

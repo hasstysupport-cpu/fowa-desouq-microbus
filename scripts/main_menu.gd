@@ -6,7 +6,7 @@ var model_holder: Node3D
 var model_name_lbl: Label
 var about_popup: Control
 var current_model := 0
-const MODEL_NAMES := ["ميكروباص فوه ⇄ دسوق", "جرار الفلاح بالعربة", "توك توك بالكارو"]
+const MODEL_NAMES := ["ميكروباص فوه - دسوق", "جرار الفلاح بالعربة", "توك توك بالكارو"]
 
 const MODELS := ["microbus", "tractor", "tuktuk"]
 
@@ -93,7 +93,7 @@ func _build_ui() -> void:
         var layer := CanvasLayer.new()
         add_child(layer)
 
-        var title := _mk_label(layer, 64, Color(1, 0.92, 0.6), "ميكروباص فوه ⇄ دسوق")
+        var title := _mk_label(layer, 64, Color(1, 0.92, 0.6), "ميكروباص فوه - دسوق")
         _wide(title, 30)
         var sub := _mk_label(layer, 28, Color(0.92, 0.95, 1), "لعبة قيادة الميكروباص المصري — من مدينة المساجد لقبر الضوء")
         _wide(sub, 108)
@@ -117,12 +117,12 @@ func _build_ui() -> void:
         ver.offset_left = 16
         ver.offset_top = -36
 
-        _style_btn(_add_btn(box, "🚐  ابدأ الرحلة", _start_ride))
-        _style_btn(_add_btn(box, "🔄  بدّل العربية", func() -> void: _swap_model((current_model + 1) % MODELS.size())))
-        _style_btn(_add_btn(box, "⚙️  الإعدادات", _open_settings))
-        _style_btn(_add_btn(box, "ℹ️  حول اللعبة", _show_about))
+        _style_btn(_add_btn(box, "ابدأ الرحلة", _start_ride))
+        _style_btn(_add_btn(box, "بدّل العربية", func() -> void: _swap_model((current_model + 1) % MODELS.size())))
+        _style_btn(_add_btn(box, "الإعدادات", _open_settings))
+        _style_btn(_add_btn(box, "حول اللعبة", _show_about))
         if not OS.has_feature("web"):
-                _style_btn(_add_btn(box, "🚪  خروج", func() -> void: get_tree().quit()))
+                _style_btn(_add_btn(box, "خروج", func() -> void: get_tree().quit()))
 
         _build_about(layer)
 

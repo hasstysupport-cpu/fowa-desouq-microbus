@@ -1,7 +1,7 @@
 class_name ModelsBuilder
 extends Object
 ## بنّاء موديلات اللعبة بالكود — نفس المقاسات اللي اتعملت في النسخة التجريبية
-## الميكروباص: تويوتا هايس بيضاء بشلّة فوق وسلم ورا ولافتة "فوه ⇄ دسوق"
+## الميكروباص: تويوتا هايس بيضاء بشلّة فوق وسلم ورا ولافتة "فوه - دسوق"
 
 static var _mats := {}
 
@@ -179,7 +179,7 @@ static func build_microbus(parent: Node3D) -> Node3D:
         box(root, Vector3(0.22, 0.12, 0.06), Vector3(1.05, 1.5, -1.95), DARK)
         box(root, Vector3(0.85, 0.22, 0.07), Vector3(0, 1.96, -2.2), Color("#fffdf4"))
         box(root, Vector3(1.5, 0.06, 0.35), Vector3(0, 1.9, 2.6), Color("#d9d6cd"))
-        label3d(root, "فوه ⇄ دسوق", Vector3(0, 2.35, -1.0), 44, Color(1, 0.88, 0.5))
+        label3d(root, "فوه - دسوق", Vector3(0, 2.35, -1.0), 44, Color(1, 0.88, 0.5))
         return root
 
 

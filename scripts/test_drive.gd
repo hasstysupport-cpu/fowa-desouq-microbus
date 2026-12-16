@@ -341,7 +341,7 @@ func _build_pause_menu() -> void:
 	pause_layer.add_child(dim)
 	var _p = dim
 
-	var title := _mk_label(pause_layer, 44, Color(1, 0.9, 0.55), "قافلة شوية 🛑")
+	var title := _mk_label(pause_layer, 44, Color(1, 0.9, 0.55), "قافلة شوية")
 	_wide(title, 120)
 	title.visible = false
 
@@ -466,7 +466,7 @@ func _check_stops() -> void:
 			stops_done += 1
 			cash_player.play()
 			next_stop_idx += 1
-			_flash("ركاب نزلوا! +%d جنيه 🎉" % roundi(FARE))
+			_flash("ركاب نزلوا! +%d جنيه" % roundi(FARE))
 			if stops_done >= STOP_Z.size():
 				_finish_ride()
 
@@ -481,6 +481,6 @@ func _flash(text_val: String) -> void:
 
 func _finish_ride() -> void:
 	ride_done = true
-	_flash("كملت الرحلة من فوه لدسوق! 🎉 إجمالي: %d جنيه" % roundi(money))
+	_flash("كملت الرحلة! إجمالي: %d جنيه" % roundi(money))
 	await get_tree().create_timer(4.5).timeout
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
