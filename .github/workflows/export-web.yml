@@ -48,6 +48,8 @@ jobs:
 
       - name: تجهيز GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: رفع ملفات Pages
         uses: actions/upload-pages-artifact@v3
