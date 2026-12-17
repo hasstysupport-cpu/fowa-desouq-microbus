@@ -231,7 +231,7 @@ func _build_about(layer: CanvasLayer) -> void:
         var t := _mk_label(vb, 34, Color(1, 0.9, 0.55), "حول اللعبة")
         t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         var info := Label.new()
-        info.text = """فوه ودسوق • إصدار 0.10
+        info.text = """فوه ودسوق • إصدار 0.11
 اختار من الجراج الوقت والمطر والدبرياج والمرايات.
 الأجرة والشراء والتشغيل بفلوس اللعبة فقط.
 المباني والمواقف تقريبية."""

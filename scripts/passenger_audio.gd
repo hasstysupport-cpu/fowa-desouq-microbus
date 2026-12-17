@@ -6,15 +6,20 @@ var warned:=-1
 var paid:=-1
 var drive
 var last:=""
+var hail_timer:=0.
+var hail_count:=0
+var voice_enabled:=true
 
 func setup(scene):
 	drive=scene
-	for key in ["hello","seat","move","fare","side","stop","thanks","slow","station"]:
+	for key in ["hello","seat","move","fare","side","stop","thanks","slow","station","hail","hail2","window","sure","sit","go","careful"]:
 		clips[key]=load("res://assets/sfx/rider_"+key+".ogg")
-	volume_db=-6
+	volume_db=-5
 
 func say(key:String,priority:=false):
+	if not voice_enabled or not clips.has(key): return
 	if not priority and (playing or cooldown>0.): return
+	if playing and priority: stop()
 	stream=clips[key]
 	last=key
 	play()

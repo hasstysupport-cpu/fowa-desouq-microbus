@@ -15,6 +15,16 @@ var pause := 0.0
 var speed := 0.0
 var gait := 0.0
 var joints: Array[Node3D] = []
+var wave_time:=0.
+var startle_time:=0.
+
+func wave():
+	wave_time=1.25
+
+func startle(from:Vector3):
+	startle_time=.85
+	if patrol:
+		rotation.y=atan2(from.x-position.x,from.z-position.z)
 
 func setup(index:int):
 	add_to_group("pedestrians")
@@ -42,6 +52,8 @@ func pavement(a:Vector3,b:Vector3,fraction:float):
 	speed=pace
 
 func _process(dt:float):
+	wave_time=maxf(0.,wave_time-dt)
+	startle_time=maxf(0.,startle_time-dt)
 	if patrol:
 		var distance:=position.distance_to(goal)
 		if distance<.06:
@@ -92,7 +104,7 @@ func _process(dt:float):
 		var phase:=stride+PI*i
 		var swing:=gait*sin(phase)
 		joints[3*i].rotation.x=-.42*swing
-		joints[3*i+1].rotation.x=.33*swing
+		joints[3*i+1].rotation.x=(-2.38 if i==1 else 0.0) if wave_time>0 else .33*swing
 		joints[3*i+2].rotation.x=.57*gait*maxf(0,cos(phase))
 
 # Predict the time to the crossing on both lanes before stepping off the curb.

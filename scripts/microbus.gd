@@ -322,7 +322,14 @@ func _process_movement(dt: float) -> void:
         if verge or get_parent().blocked(next,rotation.y-step_angle):
                 var traffic=get_parent().traffic
                 if not verge and traffic.contact_kind=="pedestrian":
-                        if absf(speed)>1.: get_parent()._flash("خلي بالك من المشاة")
+                        if absf(speed)>1.:
+                                get_parent()._flash("خلي بالك من المشاة")
+                                var nearest=null
+                                var near_dist:=INF
+                                for person in get_tree().get_nodes_in_group("pedestrians"):
+                                        var dist:float=person.position.distance_to(traffic.contact_point)
+                                        if dist<near_dist: near_dist=dist;nearest=person
+                                if nearest: get_parent()._player_contact("pedestrian",nearest,traffic.contact_point)
                 elif absf(speed)>1.15 and impact_delay<=0:
                         var local_point:Vector3=basis.inverse()*edge_normal if verge else to_local(traffic.contact_point)
                         var relative:Vector3=-basis.z*speed

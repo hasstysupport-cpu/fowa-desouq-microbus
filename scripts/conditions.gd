@@ -79,7 +79,7 @@ func setup(scene,world:Environment,light:DirectionalLight3D):
 	rain.stream=preload("res://assets/sfx/rain.ogg")
 	street.stream=preload("res://assets/sfx/exhaust.ogg")
 	ambient.stream=preload("res://assets/sfx/traffic.ogg")
-	ambient.volume_db=-23
+	ambient.volume_db=-24
 	ambient.play()
 	voices.play()
 	street.play()
@@ -117,11 +117,11 @@ func illuminate():
 	var dusk:=1.-absf(1.-darkness*2.)
 	var cloud:=.68 if Career.rain else 1.
 	env.background_energy_multiplier=lerpf(1.,.13,darkness)*cloud
-	env.ambient_light_energy=lerpf(.43,.29,darkness)
+	env.ambient_light_energy=lerpf(.38,.33,darkness)
 	env.fog_light_color=Color("#a9c5ce").lerp(Color("#122238"),darkness).lerp(Color("#e3a683"),dusk*.55)
-	env.fog_density=.009 if Career.rain else .0045
+	env.fog_density=.007 if Career.rain else .0045
 	sun.light_color=Color.WHITE.lerp(Color("#c6d7ff"),darkness).lerp(Color("#ffbb76"),dusk)
-	sun.light_energy=lerpf(.64,.26,darkness)*cloud
+	sun.light_energy=lerpf(.74,.22,darkness)*cloud
 	sun.rotation_degrees.x=-55+38*dusk
 	lit_windows.set_shader_parameter("night",darkness)
 	lit_windows.set_shader_parameter("wet",1. if Career.rain else 0.)
@@ -132,6 +132,18 @@ func _process(dt:float):
 	var bus=drive.bus
 	var cockpit:bool=drive.mode==0 and not bus.door_open
 	mirrors.update(dt,cockpit)
+	if rider.voice_enabled and not bus.door_open and not drive.busy and drive.passengers<drive.capacity:
+		rider.hail_timer-=dt
+		if rider.hail_timer<=0. and rider.cooldown<=0.:
+			for queue in drive.queues.values():
+				for person in queue:
+					if is_instance_valid(person) and person.visible and person.position.distance_to(bus.position)<24.:
+						person.wave()
+						rider.say("hail" if rider.hail_count%3 else "hail2",true)
+						rider.hail_count+=1
+						rider.hail_timer=17.+fmod(absf(person.position.x),12.)
+						break
+				if rider.hail_timer>0.: break
 	if elapsed>.12:
 		elapsed=0.
 		if Career.sky==3: illuminate()

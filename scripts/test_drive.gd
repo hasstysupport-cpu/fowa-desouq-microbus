@@ -38,6 +38,13 @@ var glance_touch := -1
 func road_distance(pos: Vector3) -> float:
 	return city.clearance(pos)
 
+func _player_contact(kind:String,actor:Node3D,position_hit:Vector3):
+	if kind=="pedestrian" and actor:
+		weather.rider.say("careful",true)
+		actor.startle(bus.position)
+	elif kind=="vehicle":
+		weather.rider.say("slow",true)
+
 var bus                                   # (بدون نوع — عشان ندعي دوال السكريبت دايناميكيًا)
 var cam: Camera3D
 
@@ -581,6 +588,7 @@ func _check_stops():
 		delay+=.35
 	passengers-=leaving
 	_refresh_seats()
+	weather.rider.say("window" if served%4==1 else "sit" if served%4==2 else "thanks",true)
 	var fare := leaving*(4 if local else 15)
 	money+=Career.collect(fare)
 	if not last:
@@ -602,7 +610,7 @@ func _check_stops():
 	else:
 		await get_tree().create_timer(delay+1.8,false).timeout
 	cash_player.play()
-	if not last: weather.rider.say("move")
+	if not last: weather.rider.say("go",true)
 	busy=false
 	_door_icon()
 	_flash("الركاب %d • %s" % [passengers,door_button.tooltip_text])
