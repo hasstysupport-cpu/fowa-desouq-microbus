@@ -6,16 +6,16 @@ var model_holder: Node3D
 var model_name_lbl: Label
 var about_popup: Control
 var current_model := 0
-const MODEL_NAMES := ["ميكروباص فوه - دسوق", "جرار الفلاح بالعربة", "توك توك بالكارو"]
+const MODEL_NAMES := ["ميكروباص فوه - دسوق", "سوزوكي سرفيس • ٨ ركاب", "توك توك • ٣ ركاب"]
 
-const MODELS := ["microbus", "tractor", "tuktuk"]
+const MODELS := ["microbus", "suzuki", "tuktuk"]
 
 
 func _ready() -> void:
         print("main_menu جاهز")
         _build_showcase()
         _build_ui()
-        _swap_model(0)
+        _swap_model(Settings.vehicle)
 
 
 # ====================== معرض العربيات ======================
@@ -26,23 +26,23 @@ func _build_showcase() -> void:
         # سماء بسيطة
         var env := Environment.new()
         var sky := Sky.new()
-        var psm := ProceduralSkyMaterial.new()
-        psm.sky_top_color = Color("#1c2f4a")
-        psm.sky_horizon_color = Color("#e8b06a")
-        psm.ground_bottom_color = Color("#3a3226")
-        psm.ground_horizon_color = Color("#6b5a3c")
+        var psm := PanoramaSkyMaterial.new()
+        psm.panorama = preload("res://assets/surfaces/sky.hdr")
+        psm.energy_multiplier = .74
         sky.sky_material = psm
         env.background_mode = Environment.BG_SKY
         env.sky = sky
         env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-        env.ambient_light_energy = 1.0
+        env.ambient_light_energy = .52
         var we := WorldEnvironment.new()
         we.environment = env
         showcase.add_child(we)
 
         var sun := DirectionalLight3D.new()
         sun.rotation_degrees = Vector3(-40, 25, 0)
-        sun.light_energy = 1.2
+        sun.light_energy = .92
+        sun.shadow_enabled = Settings.shadows
+        sun.directional_shadow_max_distance = 16
         showcase.add_child(sun)
 
         var fill := OmniLight3D.new()
@@ -56,28 +56,41 @@ func _build_showcase() -> void:
         var pm := PlaneMesh.new()
         pm.size = Vector2(40, 40)
         floorm.mesh = pm
-        floorm.material_override = ModelsBuilder._mat(Color("#6b5a3c"))
+        var surface := StandardMaterial3D.new()
+        surface.albedo_texture = preload("res://assets/surfaces/asphalt_02.jpg")
+        surface.uv1_scale = Vector3(8,8,1)
+        surface.albedo_color = Color("#898b90")
+        floorm.material_override = surface
+        for i in range(-6,7):
+                ModelsBuilder.box(showcase,Vector3(.1,.01,7),Vector3(i*3.6+1.8,.009,0),Color("#eace8d"))
+        for i in range(-7,8):
+                var height := 3+(i*i)%8
+                ModelsBuilder.box(showcase,Vector3(3.9,height,4),Vector3(4*i,height*.5,-16),Color("#bca58b"))
+                for floor_index in range(2,height,3):
+                        ModelsBuilder.box(showcase,Vector3(3,.9,.1),Vector3(4*i,floor_index,-14),Color("#263035"))
         showcase.add_child(floorm)
 
         model_holder = Node3D.new()
         showcase.add_child(model_holder)
+        model_holder.rotation.y = 2.91
 
         var cam := Camera3D.new()
-        cam.position = Vector3(6.5, 3.2, 7.0)
+        cam.position = Vector3(4.4, 2.6, 4.9)
         showcase.add_child(cam)
-        cam.look_at(Vector3(0, 1.5, 0), Vector3.UP)
+        cam.look_at(Vector3(.48, 1.18, -.43), Vector3.UP)
         cam.make_current()
 
 
 func _swap_model(idx: int) -> void:
         current_model = idx
+        Settings.vehicle = idx
         for child in model_holder.get_children():
                 child.queue_free()
         match MODELS[idx % MODELS.size()]:
                 "microbus":
                         ModelsBuilder.build_microbus(model_holder)
-                "tractor":
-                        ModelsBuilder.build_tractor(model_holder)
+                "suzuki":
+                        ModelsBuilder.build_suzuki(model_holder)
                 "tuktuk":
                         ModelsBuilder.build_tuktuk(model_holder)
         model_name_lbl.text = MODEL_NAMES[idx % MODEL_NAMES.size()]
@@ -93,10 +106,10 @@ func _build_ui() -> void:
         var layer := CanvasLayer.new()
         add_child(layer)
 
-        var title := _mk_label(layer, 64, Color(1, 0.92, 0.6), "ميكروباص فوه - دسوق")
+        var title := _mk_label(layer, 54, Color(1, 0.92, 0.6), "ميكروباص فوه - دسوق")
         _wide(title, 30)
-        var sub := _mk_label(layer, 28, Color(0.92, 0.95, 1), "لعبة قيادة الميكروباص المصري — من مدينة المساجد لقبر الضوء")
-        _wide(sub, 108)
+        var sub := _mk_label(layer, 28, Color(0.92, 0.95, 1), "اختار الخط والعربية • مواقع الركوب والمباني تقريبية")
+        _wide(sub, 121)
 
         model_name_lbl = _mk_label(layer, 30, Color(0.95, 0.85, 0.5), "")
         model_name_lbl.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -107,23 +120,42 @@ func _build_ui() -> void:
         # قايمة الأزرار
         var box := VBoxContainer.new()
         box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE)
-        box.offset_left = -260
+        box.offset_left = -315
+        box.offset_top = -191
         box.offset_right = -40
         layer.add_child(box)
-        box.add_theme_constant_override("separation", 14)
+        box.add_theme_constant_override("separation", 9)
 
-        var ver := _mk_label(layer, 16, Color(1, 1, 1, 0.5), "نسخة 0.1 — Godot 4.8 + GDScript")
+        var ver := _mk_label(layer, 16, Color(1, 1, 1, 0.5), "© OpenStreetMap contributors • openstreetmap.org/copyright")
+        ver.add_theme_font_override("font", ThemeDB.fallback_font)
         ver.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
         ver.offset_left = 16
         ver.offset_top = -36
 
+        var line := Button.new()
+        box.add_child(line)
+        line.custom_minimum_size.y = 56
+        _style_btn(line)
+        line.text = "الخط • " + Settings.LINES[Settings.route]
+        line.pressed.connect(func():
+                Settings.route = (Settings.route + 1) % Settings.LINES.size()
+                line.text = "الخط • " + Settings.LINES[Settings.route]
+        )
         _style_btn(_add_btn(box, "ابدأ الرحلة", _start_ride))
         _style_btn(_add_btn(box, "بدّل العربية", func() -> void: _swap_model((current_model + 1) % MODELS.size())))
+        var garage_button:=_add_btn(box, "الجراج والجو", func():
+                var garage:=preload("res://scripts/garage.gd").new()
+                garage.open(layer,func(): _swap_model(current_model))
+        )
+        _style_btn(garage_button)
         _style_btn(_add_btn(box, "الإعدادات", _open_settings))
         _style_btn(_add_btn(box, "حول اللعبة", _show_about))
         if not OS.has_feature("web"):
                 _style_btn(_add_btn(box, "خروج", func() -> void: get_tree().quit()))
 
+        var symbols:=["map","play","swap","garage","settings","info","quit"]
+        for entry in box.get_children():
+                preload("res://scripts/icon_button.gd").decorate(entry,symbols[entry.get_index()])
         _build_about(layer)
 
 
@@ -167,9 +199,9 @@ func _open_settings() -> void:
 
 func _build_about(layer: CanvasLayer) -> void:
         about_popup = Control.new()
+        layer.add_child(about_popup)
         about_popup.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         about_popup.visible = false
-        layer.add_child(about_popup)
 
         var dim := ColorRect.new()
         dim.color = Color(0, 0, 0, 0.7)
@@ -177,8 +209,10 @@ func _build_about(layer: CanvasLayer) -> void:
         about_popup.add_child(dim)
 
         var panel := PanelContainer.new()
-        panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
-        about_popup.add_child(panel)
+        var center:=CenterContainer.new()
+        about_popup.add_child(center)
+        center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        center.add_child(panel)
         var sb := StyleBoxFlat.new()
         sb.bg_color = Color(0.09, 0.15, 0.23, 0.98)
         sb.set_corner_radius_all(14)
@@ -197,24 +231,24 @@ func _build_about(layer: CanvasLayer) -> void:
         var t := _mk_label(vb, 34, Color(1, 0.9, 0.55), "حول اللعبة")
         t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         var info := Label.new()
-        info.text = """لعبة ميكروباص مصري من مدينة فوه لمدينة دسوق (محافظة كفر الشيخ).
-
-النسخة 0.1 — أساس اللعبة:
-• قايمة كاملة + إعدادات جرافيك للأجهزة الضعيفة
-• ناقل حركة: أوتوماتيك أو مانوال
-• عجلة قيادة (جويباد/عجلة حقيقية أو لمس)
-• رحلة تجريبية بالمحطات والركاب والفلوس
-
-التقنيات: Godot 4.8 + GDScript
-الموديلات بتتعمل بالكود حاليًا، و لاحقًا من Blender.
-
-الخريطة والمعالم لاحقًا من بيانات OpenStreetMap الحقيقية.
-شكر خاص: Google Noto Fonts."""
+        info.text = """فوه ودسوق • إصدار 0.10
+اختار من الجراج الوقت والمطر والدبرياج والمرايات.
+الأجرة والشراء والتشغيل بفلوس اللعبة فقط.
+المباني والمواقف تقريبية."""
         info.add_theme_font_size_override("font_size", 19)
         info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         info.custom_minimum_size = Vector2(560, 0)
         vb.add_child(info)
 
+        var credit:=Label.new()
+        credit.add_theme_font_override("font",ThemeDB.fallback_font)
+        credit.add_theme_font_size_override("font_size",16)
+        credit.text="""© OpenStreetMap contributors • openstreetmap.org/copyright
+Godot 4.8 • Noto • Poly Haven • Wikimedia Commons
+Car Engine Loop (96kHz, 4s) by qubodup • mixed, resampled to mono
+https://opengameart.org/content/car-engine-loop-96khz-4s
+CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/"""
+        vb.add_child(credit)
         var close := Button.new()
         close.text = "تمام"
         _style_btn(close)

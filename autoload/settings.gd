@@ -5,9 +5,9 @@ extends Node
 const SAVE_PATH := "user://settings.cfg"
 
 # --- جرافيك ---
-var gfx_preset := "low"        # low / medium / high
-var scale3d := 0.6             # مقياس دقة العرض 3D
-var shadows := false
+var gfx_preset := "medium"        # low / medium / high
+var scale3d := 0.9             # مقياس دقة العرض 3D
+var shadows := true
 var vsync := true
 var max_fps := 60              # 0 = بدون حد
 
@@ -90,3 +90,8 @@ func load_settings() -> void:
 	steer_assist = cfg.get_value("controls", "steer_assist", steer_assist)
 	transmission = cfg.get_value("driving", "transmission", transmission)
 	master_volume = cfg.get_value("audio", "master_volume", master_volume)
+
+var route := 0
+var vehicle := 0
+const LINES := ["فوه إلى دسوق", "دسوق إلى فوه", "سرفيس فوه", "سرفيس دسوق", "قطار فوه", "قطار دسوق"]
+const SEATS := [14, 8, 3]

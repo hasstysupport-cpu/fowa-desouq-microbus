@@ -18,6 +18,7 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	var back := Button.new()
+	preload("res://scripts/icon_button.gd").decorate(back,"back")
 	back.text = "رجوع"
 	back.position = Vector2(20, 24)
 	layer.add_child(back)
@@ -175,6 +176,7 @@ func _tab_controls(layer: CanvasLayer) -> Control:
 		key_name.add_theme_color_override("font_color", Color(0.8, 0.9, 1))
 		row.add_child(key_name)
 		var change := Button.new()
+		preload("res://scripts/icon_button.gd").decorate(change,"swap")
 		change.text = "تغيير"
 		change.pressed.connect(func() -> void:
 			listening_action = action
@@ -184,6 +186,7 @@ func _tab_controls(layer: CanvasLayer) -> Control:
 		_style_small(change)
 
 	var reset := Button.new()
+	preload("res://scripts/icon_button.gd").decorate(reset,"restore")
 	reset.text = "إرجاع الأزرار الافتراضية"
 	reset.pressed.connect(func() -> void:
 		InputSetup.reset_keymap()

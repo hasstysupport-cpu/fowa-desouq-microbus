@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="576" viewBox="0 0 192 144" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Camera, pause, recover, gearbox, steering -->
+  <g id="camera"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v10q0 1-2 1H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4.1"/><path d="M19 10h.1"/></g>
+  <g id="pause" transform="translate(24 0)" fill="white" stroke="none"><rect x="5" y="3" rx="1.5" width="5" height="18"/><rect x="14" y="3" rx="1.5" width="5" height="18"/></g>
+  <g id="recover" transform="translate(48 0)"><path d="M3 9a9.4 9.4 0 1 1 .4 7M3 3v6h6M7 17l3-8m7 8-3-8M12 12v1m0 3v1"/></g>
+  <g id="automatic" transform="translate(72 0)"><circle cx="12" cy="12" r="9.5"/><path d="m8 17 4-10 4 10m-6-3h4"/></g>
+  <g id="manual" transform="translate(96 0)"><path d="M5 5v14m7-14v14m7-14v14M5 12h14"/><path d="M4 5h2m5 0h2m5 0h2M4 19h2m5 0h2m5 0h2" stroke-width="3.8"/></g>
+  <g id="wheel" transform="translate(120 0)"><circle cx="12" cy="12" r="9.5"/><path d="M3 10q9-3 18 0m-18 1 6 3 2 7m10-10-6 3-2 7"/><circle cx="12" cy="12" r="1.25"/></g>
+  <g id="stick" transform="translate(144 0)"><circle cx="12" cy="6" r="3.6"/><path d="M12 10v6m-5-4H5l-3 6q0 2 2 2h16q2 0 2-2l-3-6h-2"/></g>
+  <g id="arrows" transform="translate(168 0)"><path d="m8 6-6 6 6 6m8-12 6 6-6 6" stroke-width="3"/></g>
+  <!-- Passenger door, map, boarding, lights, wipers -->
+  <g id="door" transform="translate(0 24)"><path d="M4 3h12v18H4zM7 6h6v6H7zM7 16h2m10-9 3 5-3 5"/></g>
+  <g id="close_door" transform="translate(24 24)"><path d="M20 3H8v18h12zM11 6h6v6h-6zM11 16h2M5 7l-3 5 3 5"/></g>
+  <g id="map" transform="translate(48 24)"><path d="m2.5 5 6-2 7 3 6-2v15l-6 2-7-3-6 2ZM8.5 3v15m7-12v15"/></g>
+  <g id="waiting" transform="translate(72 24)"><path d="M5 3h14M5 21h14M7 3v4c0 4 10 6 10 10v4m0-18v4c0 4-10 6-10 10v4M9 6h6m-5 12h4"/></g>
+  <g id="board" transform="translate(96 24)"><circle cx="8" cy="7" r="3.5"/><path d="M2 20v-3q0-4 6-4t6 4v3M15 10h7m-3-3 3 3-3 3"/></g>
+  <g id="play" transform="translate(120 24)" fill="white"><path d="M6 4v16l14-8Z"/></g>
+  <g id="lights" transform="translate(144 24)"><path d="M11 5q13 1 10 10-2 4-10 4-2-7 0-14ZM7 6 2 8m5 2-5 2m5 2-5 2m5 2-5 2"/></g>
+  <g id="wiper" transform="translate(168 24)"><path d="M2 7Q12 1 22 7l-4 11H6ZM12 19l5-10" /><path d="m14 14 4-7" stroke-width="2.8"/></g>
+  <!-- Turn indicators, pedals, parking brake and horn -->
+  <g id="left" transform="translate(0 48)" fill="white"><path d="M2 12 12 4v5h9v6h-9v5Z"/></g>
+  <g id="right" transform="translate(24 48)" fill="white"><path d="m22 12-10-8v5H3v6h9v5Z"/></g>
+  <g id="gas" transform="translate(48 48)"><path d="m5 11 7-7 7 7M5 20l7-7 7 7" stroke-width="3"/></g>
+  <g id="brake" transform="translate(72 48)"><circle cx="12" cy="12" r="7"/><path d="M4 5q-5 7 0 14M20 5q5 7 0 14M12 8v5m0 3h.01"/></g>
+  <g id="clutch" transform="translate(96 48)"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></g>
+  <g id="parking" transform="translate(120 48)" stroke-width="1.5"><circle cx="12" cy="12" r="7.2"/><path d="M4 5q-5 7 0 14M20 5q5 7 0 14M10 16V8h2.6a2.3 2.3 0 0 1 0 4.6H10"/></g>
+  <g id="horn" transform="translate(144 48)"><path d="M2 9h4l6-5v16l-6-5H2zM16 8q3 4 0 8M19 5q5 7 0 14"/></g>
+  <g id="back" transform="translate(168 48)"><path d="M11 5l-7 7 7 7m-7-7h17" stroke-width="2.5"/></g>
+  <!-- Atlas and menus -->
+  <g id="plus" transform="translate(0 72)"><path d="M4 12h16M12 4v16" stroke-width="2.5"/></g>
+  <g id="minus" transform="translate(24 72)"><path d="M4 12h16" stroke-width="2.5"/></g>
+  <g id="locate" transform="translate(48 72)"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="white"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></g>
+  <g id="fit" transform="translate(72 72)"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 14l4-4 3 3 3-3"/></g>
+  <g id="settings" transform="translate(96 72)"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></g>
+  <g id="garage" transform="translate(120 72)"><path d="M2 20V8l10-5 10 5v12M6 20V10h12v10M6 14h12M6 18h12"/></g>
+  <g id="layout" transform="translate(144 72)"><rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="17" width="7" height="4" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></g>
+  <g id="home" transform="translate(168 72)"><path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/></g>
+  <g id="swap" transform="translate(0 96)"><path d="M3 8h17l-5-5M21 16H4l5 5"/></g>
+  <g id="info" transform="translate(24 96)"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-4h.01" stroke-width="2.7"/></g>
+  <g id="quit" transform="translate(48 96)"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></g>
+  <g id="check" transform="translate(72 96)"><path d="m4 12 5 5L20 6" stroke-width="2.6"/></g>
+  <g id="cancel" transform="translate(96 96)"><path d="M5 5l14 14M5 19 19 5" stroke-width="2.6"/></g>
+  <g id="restore" transform="translate(120 96)"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></g>
+  <g id="fuel" transform="translate(144 96)"><path d="M2 21h13M4 21V4h10v17M4 11h10m0 2h2q1 0 1 2v2a2 2 0 0 0 4 0V8l-3-3m3 6-2-1V7"/></g>
+  <g id="repair" transform="translate(168 96)"><path d="M13 6a5 5 0 0 1 6-3l-4 4 3 3 4-4a6 6 0 0 1-8 7l-8 8q-3 1-3-3l10-10z"/></g>
+  <g id="time" transform="translate(0 120)"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 3"/></g>
+  <g id="weather" transform="translate(24 120)"><path d="M7 16a4 4 0 1 1 0-8 5 5 0 0 1 10 1 3.5 3.5 0 0 1 0 7ZM8 19l-1 2m6-2-1 2m6-2-1 2"/></g>
+  <g id="mirror" transform="translate(48 120)"><path d="M12 2v4M4 6h16l2 10-1 2H3l-1-2zM7 14l3-4m2 4 3-4"/></g>
+  <g id="key" transform="translate(72 120)"><circle cx="8" cy="9" r="5"/><path d="M12 12l9 9m-3-3 2-2m-5-1 2-2"/></g>
+</svg>
